@@ -1,0 +1,26 @@
+replicaCount: 1
+
+image:
+  repository: ghcr.io/zholka/k8s_test_app
+  pullPolicy: IfNotPresent
+  tag: "latest"
+
+imagePullSecrets: []
+# - name: ghcr-secret
+
+service:
+  type: ClusterIP
+  port: 80
+
+ingress:
+  enabled: true
+  className: traefik
+  annotations: {}
+  # If hosts is empty, a catch-all HTTP rule on "/" is rendered.
+  hosts: []
+  # - host: hello.local
+  #   paths:
+  #     - path: /
+  #       pathType: Prefix
+
+resources: {}

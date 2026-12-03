@@ -1,0 +1,6 @@
+apiVersion: v2
+name: k8s-test-app
+description: Minimal nginx Hello World web server for k3s (HTTP only)
+type: application
+version: 0.1.0
+appVersion: "0.1.0"

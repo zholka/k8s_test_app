@@ -1,0 +1,10 @@
+k8s-test-app has been deployed!
+
+If your k3s cluster uses Traefik on port 80:
+{{- if .Values.ingress.hosts }}
+{{- range .Values.ingress.hosts }}
+  http://{{ .host }}/
+{{- end }}
+{{- else }}
+  http://<k3s-node-ip>/
+{{- end }}
